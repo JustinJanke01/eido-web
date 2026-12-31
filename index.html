@@ -114,7 +114,7 @@ body {
 const originalFetch = window.fetch.bind(window);
 window.fetch = async function(resource, options) {
   const url = new URL(resource instanceof Request ? resource.url : resource, document.baseURI);
-  if (url.pathname.endsWith("/index.pck")) { url.searchParams.set("rev","hunt03"); return originalFetch(url.href,options); }
+  if (url.pathname.endsWith("/index.pck")) { url.searchParams.set("rev","hunt031"); return originalFetch(url.href,options); }
   if (url.href !== new URL('index.wasm', document.baseURI).href) return originalFetch(resource, options);
   const parts = await Promise.all(Array.from({length:9}, async (_,i) => {
     const part = await originalFetch(url.href + '.part0' + i, options);
@@ -124,7 +124,7 @@ window.fetch = async function(resource, options) {
   const binary = new Blob(parts, {type:'application/wasm'});
   return new Response(binary, {headers:{'Content-Type':'application/wasm','Content-Length':String(binary.size)}});
 };
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2770784,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2771312,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
